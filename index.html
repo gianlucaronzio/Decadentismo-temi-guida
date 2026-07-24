@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Temi Guida del Decadentismo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1410;
+    --parchment:#efe5cf;
+    --parchment-deep:#e4d6b6;
+    --wine:#3a0f16;
+    --wine-deep:#26090e;
+    --gold:#c9a13b;
+    --gold-bright:#e6c463;
+    --emerald:#2c4a3a;
+    --rose:#8c4a44;
+    --ash:#5b5045;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at top, #4a1620 0%, var(--wine-deep) 55%, #170608 100%);
+    color:var(--parchment);
+    font-family:'EB Garamond', serif;
+    min-height:100vh;
+    padding:56px 24px 80px;
+    position:relative;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.12) 0px, rgba(0,0,0,0.12) 1px, transparent 1px, transparent 3px);
+    opacity:.25;
+    pointer-events:none;
+    mix-blend-mode:overlay;
+  }
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    position:relative;
+    z-index:1;
+  }
+  header{
+    text-align:center;
+    margin-bottom:8px;
+  }
+  .eyebrow{
+    font-family:'Cinzel', serif;
+    letter-spacing:0.42em;
+    text-transform:uppercase;
+    font-size:12px;
+    color:var(--gold-bright);
+    opacity:.85;
+  }
+  h1{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:clamp(2.4rem, 5.2vw, 4.1rem);
+    margin:10px 0 6px;
+    letter-spacing:.01em;
+    color:var(--parchment);
+    text-shadow:0 2px 18px rgba(230,196,99,.18);
+  }
+  h1 em{
+    font-style:italic;
+    color:var(--gold-bright);
+  }
+  .subtitle{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.25rem;
+    color:#d8c7a1;
+    max-width:640px;
+    margin:0 auto;
+    line-height:1.5;
+  }
+  .divider{
+    width:180px;
+    height:1px;
+    margin:26px auto 44px;
+    background:linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold-bright), var(--gold) 70%, transparent);
+    position:relative;
+  }
+  .divider::after{
+    content:"❧";
+    position:absolute;
+    left:50%; top:50%;
+    transform:translate(-50%,-50%);
+    background:var(--wine-deep);
+    padding:0 14px;
+    color:var(--gold-bright);
+    font-size:15px;
+  }
+
+  .stage{
+    display:grid;
+    grid-template-columns:minmax(320px, 480px) 1fr;
+    gap:56px;
+    align-items:start;
+  }
+  @media (max-width: 880px){
+    .stage{grid-template-columns:1fr; justify-items:center;}
+  }
+
+  .chart-col{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .chart-frame{
+    position:relative;
+    width:100%;
+    max-width:480px;
+    aspect-ratio:1/1;
+  }
+  svg{width:100%; height:100%; overflow:visible;}
+  .slice{
+    cursor:pointer;
+    stroke:#160608;
+    stroke-width:1.4;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1), filter .35s ease, opacity .35s ease;
+    transform-origin:center;
+    transform-box:fill-box;
+  }
+  .slice:hover, .slice.active{
+    filter:brightness(1.16) saturate(1.05);
+  }
+  .slice.active{
+    transform:scale(1.045);
+  }
+  .slice.dim{ opacity:.42; }
+
+  .center-disc{
+    fill:var(--wine-deep);
+    stroke:var(--gold);
+    stroke-width:1.2;
+  }
+  .center-text{
+    font-family:'Cormorant Garamond', serif;
+    fill:var(--gold-bright);
+    text-anchor:middle;
+    pointer-events:none;
+  }
+  .center-title{ font-size:15px; font-style:italic; letter-spacing:.02em;}
+  .center-sub{ font-size:10.5px; fill:#cdb98a; letter-spacing:.28em; text-transform:uppercase;}
+
+  .slice-label{
+    font-family:'Cinzel', serif;
+    font-size:10.5px;
+    fill:var(--parchment);
+    pointer-events:none;
+    letter-spacing:.03em;
+  }
+  .slice-num{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:12px;
+    fill:#f4e6bd;
+    pointer-events:none;
+  }
+
+  .hint{
+    margin-top:18px;
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    font-size:14px;
+    color:#c7b489;
+    text-align:center;
+  }
+
+  .legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 10px;
+    justify-content:center;
+    margin-top:22px;
+    max-width:480px;
+  }
+  .chip{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    padding:5px 11px 5px 8px;
+    border-radius:999px;
+    border:1px solid rgba(201,161,59,.35);
+    background:rgba(0,0,0,.18);
+    font-size:12.5px;
+    letter-spacing:.02em;
+    cursor:pointer;
+    transition:background .25s, border-color .25s;
+    color:#e6d9b8;
+  }
+  .chip:hover, .chip.active{
+    background:rgba(201,161,59,.16);
+    border-color:var(--gold-bright);
+    color:#fff3d6;
+  }
+  .chip .dot{
+    width:9px; height:9px; border-radius:50%;
+    flex:none;
+    box-shadow:0 0 0 1px rgba(0,0,0,.4) inset;
+  }
+
+  /* Detail panel */
+  .panel{
+    background:linear-gradient(180deg, rgba(239,229,207,.06), rgba(239,229,207,.02));
+    border:1px solid rgba(201,161,59,.4);
+    border-radius:4px;
+    padding:38px 40px 34px;
+    min-height:420px;
+    position:relative;
+    box-shadow:0 30px 60px -25px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .panel::before{
+    content:"";
+    position:absolute; inset:8px;
+    border:1px solid rgba(201,161,59,.22);
+    pointer-events:none;
+    border-radius:2px;
+  }
+  .panel-kicker{
+    font-family:'Cinzel', serif;
+    font-size:11px;
+    letter-spacing:.35em;
+    text-transform:uppercase;
+    color:var(--gold-bright);
+    margin-bottom:12px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .panel-kicker .n{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:34px;
+    letter-spacing:0;
+    color:#f4e6bd;
+    line-height:1;
+  }
+  .panel h2{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:clamp(1.7rem, 2.6vw, 2.35rem);
+    margin:0 0 4px;
+    color:#fbf3dd;
+  }
+  .panel .tag-line{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    color:#cbb280;
+    font-size:1.05rem;
+    margin-bottom:22px;
+  }
+  .panel p{
+    font-size:1.08rem;
+    line-height:1.75;
+    color:#e9ddc2;
+    margin:0 0 18px;
+  }
+  .authors{
+    margin-top:22px;
+    padding-top:20px;
+    border-top:1px dashed rgba(201,161,59,.35);
+  }
+  .authors-label{
+    font-family:'Cinzel', serif;
+    font-size:10.5px;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--gold-bright);
+    margin-bottom:10px;
+  }
+  .author-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+  }
+  .author-pill{
+    font-family:'EB Garamond', serif;
+    font-size:14.5px;
+    padding:5px 13px;
+    border-radius:2px;
+    background:rgba(140,74,68,.22);
+    border:1px solid rgba(201,161,59,.3);
+    color:#f2e6c8;
+  }
+  .keyword{
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    color:var(--gold-bright);
+  }
+
+  footer{
+    text-align:center;
+    margin-top:60px;
+    font-size:12px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:#8a7a5c;
+    font-family:'Cinzel', serif;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .slice, .slice.active{transition:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Fin de siècle · Europa 1880–1920</div>
+    <h1>I Temi Guida del <em>Decadentismo</em></h1>
+    <p class="subtitle">Otto motivi che attraversano la sensibilità decadente italiana ed europea — dalla crisi della ragione al culto della bellezza. Sfiora o seleziona uno spicchio per esplorarlo.</p>
+    <div class="divider"></div>
+  </header>
+
+  <div class="stage">
+    <div class="chart-col">
+      <div class="chart-frame">
+        <svg id="pie" viewBox="0 0 400 400"></svg>
+      </div>
+      <p class="hint">↳ tocca uno spicchio del grafico</p>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <div class="panel" id="panel">
+      <!-- filled by JS -->
+    </div>
+  </div>
+
+  <footer>Letteratura italiana &amp; europea · Il Decadentismo</footer>
+</div>
+
+<script>
+const THEMES = [
+  {
+    color:"#8c4a44",
+    label:"Estetismo",
+    tagline:"«L'arte per l'arte», il culto della Bellezza come religione",
+    text:"Il Bello viene elevato a valore assoluto, staccato da ogni funzione morale, sociale o didattica: si vive per creare e contemplare la bellezza, trasformando l'esistenza stessa in un'opera d'arte. Nasce la figura dell'esteta, che rifiuta la volgarità borghese e coltiva il lusso, il gusto raffinato e l'eccesso sensoriale.",
+    authors:["D'Annunzio · Il Piacere","Wilde · Il ritratto di Dorian Gray","Huysmans · À rebours"]
+  },
+  {
+    color:"#c9a13b",
+    label:"Simbolismo",
+    tagline:"La poetica dell'analogia e delle «corrispondenze»",
+    text:"Il mondo sensibile è un fitto tessuto di segni e rimandi occulti che solo il poeta-veggente sa decifrare. Il linguaggio si fa allusivo, musicale, denso di simboli e sinestesie: le parole non descrivono ma evocano, aprendo squarci su una realtà nascosta dietro le apparenze.",
+    authors:["Baudelaire · Les Fleurs du mal","Pascoli · Myricae","Verlaine · Poèmes saturniens"]
+  },
+  {
+    color:"#2c4a3a",
+    label:"Vitalismo e Superomismo",
+    tagline:"L'esaltazione dell'istinto e la figura del Superuomo",
+    text:"Contro la mediocrità del vivere comune si afferma un individuo eccezionale, dotato di volontà di potenza, capace di imporsi sulla massa attraverso l'azione, l'arte e l'istinto vitale. L'influsso di Nietzsche alimenta il mito dell'uomo superiore, oltre il bene e il male borghesi.",
+    authors:["D'Annunzio · Le vergini delle rocce","Nietzsche · Così parlò Zarathustra"]
+  },
+  {
+    color:"#5b5045",
+    label:"Crisi dell'Io",
+    tagline:"Sfiducia nella ragione e scoperta dell'inconscio",
+    text:"Il Positivismo ottocentesco crolla: la ragione non basta più a spiegare l'uomo. Si fa strada l'idea di un io frantumato, attraversato da pulsioni oscure e irrazionali — un terreno che anticipa la psicanalisi freudiana e la crisi del soggetto novecentesco.",
+    authors:["Bergson · l'intuizione e la durata","Freud · prime teorie dell'inconscio","Pirandello (soglia verso il '900)"]
+  },
+  {
+    color:"#a3742e",
+    label:"Il Fanciullino",
+    tagline:"Lo sguardo innocente e l'intuizione poetica pura",
+    text:"In ogni uomo vive un fanciullino capace di stupirsi e di cogliere, con occhi ingenui e meravigliati, la verità profonda e semplice delle cose che la ragione adulta non vede più. La poesia nasce da questo sguardo puro, prelogico, pieno di analogie spontanee.",
+    authors:["Pascoli · Il fanciullino (1897)","Pascoli · Myricae, Canti di Castelvecchio"]
+  },
+  {
+    color:"#6d2430",
+    label:"Malattia e Morte",
+    tagline:"Il fascino morboso del declino e della decadenza fisica",
+    text:"Corpi malati, nervi esausti, ambienti chiusi e innaturali: la decadenza non è solo un'epoca ma uno stato dell'essere, coltivato quasi con voluttà. La morte e la disgregazione diventano oggetto di attrazione estetica, non più di semplice orrore.",
+    authors:["Huysmans · Des Esseintes in À rebours","Mann · La morte a Venezia","Svevo · nevrosi e inettitudine"]
+  },
+  {
+    color:"#3f6b52",
+    label:"Anti-Positivismo",
+    tagline:"Il rifiuto della scienza come unica chiave del reale",
+    text:"Contro l'ottimismo scientista del Naturalismo e del Verismo, i decadenti rivendicano ciò che la scienza non può misurare: il mistero, l'irrazionale, lo spirituale. La realtà oggettiva lascia il posto a verità soggettive, intuitive, spesso contraddittorie.",
+    authors:["reazione a Zola e al Naturalismo francese","reazione a Verga e al Verismo italiano"]
+  },
+  {
+    color:"#b98a35",
+    label:"Fonosimbolismo",
+    tagline:"«De la musique avant toute chose»: la musicalità del verso",
+    text:"Il suono delle parole conta quanto — o più — del loro significato: onomatopee, allitterazioni, ritmi cullanti costruiscono un linguaggio musicale che comunica emozioni prima ancora che concetti, sciogliendo la sintassi tradizionale in favore dell'evocazione sonora.",
+    authors:["Verlaine · Art poétique","Pascoli · onomatopee e fonosimbolismo"]
+  }
+];
+
+const svgNS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById('pie');
+const legend = document.getElementById('legend');
+const panel = document.getElementById('panel');
+const cx=200, cy=200, r=168, rLabel=118, rNum=190;
+let activeIndex = null;
+
+function polar(cx,cy,r,angleDeg){
+  const a = (angleDeg-90) * Math.PI/180;
+  return [cx + r*Math.cos(a), cy + r*Math.sin(a)];
+}
+
+function buildSlicePath(startAngle, endAngle){
+  const [x1,y1] = polar(cx,cy,r,startAngle);
+  const [x2,y2] = polar(cx,cy,r,endAngle);
+  const largeArc = (endAngle-startAngle) > 180 ? 1 : 0;
+  return `M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`;
+}
+
+function render(){
+  svg.innerHTML = "";
+  const n = THEMES.length;
+  const slice = 360/n;
+  const g = document.createElementNS(svgNS,'g');
+  svg.appendChild(g);
+
+  THEMES.forEach((t, i)=>{
+    const start = i*slice;
+    const end = start+slice;
+    const path = document.createElementNS(svgNS,'path');
+    path.setAttribute('d', buildSlicePath(start,end));
+    path.setAttribute('fill', t.color);
+    path.classList.add('slice');
+    path.dataset.index = i;
+    path.addEventListener('click', ()=> selectTheme(i));
+    path.addEventListener('mouseenter', ()=> hoverTheme(i));
+    path.addEventListener('mouseleave', ()=> hoverTheme(null));
+    g.appendChild(path);
+
+    const mid = start + slice/2;
+    const [lx,ly] = polar(cx,cy,rLabel, mid);
+    const [nx,ny] = polar(cx,cy,rNum, mid);
+
+    const label = document.createElementNS(svgNS,'text');
+    label.setAttribute('x', lx);
+    label.setAttribute('y', ly);
+    label.setAttribute('text-anchor','middle');
+    label.setAttribute('dominant-baseline','middle');
+    label.classList.add('slice-label');
+    wrapSvgText(label, t.label, lx, ly, 78);
+    g.appendChild(label);
+
+    const num = document.createElementNS(svgNS,'text');
+    num.setAttribute('x', nx);
+    num.setAttribute('y', ny);
+    num.setAttribute('text-anchor','middle');
+    num.setAttribute('dominant-baseline','middle');
+    num.classList.add('slice-num');
+    num.textContent = String(i+1).padStart(2,'0');
+    g.appendChild(num);
+  });
+
+  // center disc
+  const disc = document.createElementNS(svgNS,'circle');
+  disc.setAttribute('cx',cx); disc.setAttribute('cy',cy); disc.setAttribute('r',56);
+  disc.classList.add('center-disc');
+  g.appendChild(disc);
+
+  const ct = document.createElementNS(svgNS,'text');
+  ct.setAttribute('x',cx); ct.setAttribute('y',cy-4);
+  ct.classList.add('center-text','center-title');
+  ct.textContent = "Decadentismo";
+  g.appendChild(ct);
+
+  const cs = document.createElementNS(svgNS,'text');
+  cs.setAttribute('x',cx); cs.setAttribute('y',cy+16);
+  cs.classList.add('center-text','center-sub');
+  cs.textContent = "8 temi";
+  g.appendChild(cs);
+}
+
+function wrapSvgText(textEl, str, x, y, maxWidth){
+  const words = str.split(' ');
+  if(words.length===1){ textEl.textContent = str; return; }
+  const lines = [];
+  let cur = "";
+  words.forEach(w=>{
+    const test = cur ? cur+' '+w : w;
+    if(test.length > 12 && cur){
+      lines.push(cur);
+      cur = w;
+    } else {
+      cur = test;
+    }
+  });
+  if(cur) lines.push(cur);
+  textEl.textContent = "";
+  const lineHeight = 12;
+  const offset = -((lines.length-1)*lineHeight)/2;
+  lines.forEach((ln,idx)=>{
+    const tspan = document.createElementNS(svgNS,'tspan');
+    tspan.setAttribute('x', x);
+    tspan.setAttribute('dy', idx===0 ? offset : lineHeight);
+    tspan.textContent = ln;
+    textEl.appendChild(tspan);
+  });
+}
+
+function renderLegend(){
+  legend.innerHTML = "";
+  THEMES.forEach((t,i)=>{
+    const chip = document.createElement('div');
+    chip.className = 'chip';
+    chip.dataset.index = i;
+    chip.innerHTML = `<span class="dot" style="background:${t.color}"></span>${t.label}`;
+    chip.addEventListener('click', ()=> selectTheme(i));
+    legend.appendChild(chip);
+  });
+}
+
+function hoverTheme(i){
+  if(activeIndex !== null) return;
+  document.querySelectorAll('.slice').forEach(el=>{
+    const idx = +el.dataset.index;
+    el.classList.toggle('dim', i!==null && idx!==i);
+  });
+}
+
+function selectTheme(i){
+  activeIndex = i;
+  document.querySelectorAll('.slice').forEach(el=>{
+    const idx = +el.dataset.index;
+    el.classList.toggle('active', idx===i);
+    el.classList.toggle('dim', idx!==i);
+  });
+  document.querySelectorAll('.chip').forEach(el=>{
+    el.classList.toggle('active', +el.dataset.index===i);
+  });
+  renderPanel(i);
+}
+
+function renderPanel(i){
+  const t = THEMES[i];
+  panel.innerHTML = `
+    <div class="panel-kicker"><span class="n">${String(i+1).padStart(2,'0')}</span> Tema guida</div>
+    <h2 style="color:${t.color==='#c9a13b'||t.color==='#b98a35'||t.color==='#a3742e' ? '#fbf3dd' : '#fbf3dd'}">${t.label}</h2>
+    <div class="tag-line">${t.tagline}</div>
+    <p>${t.text}</p>
+    <div class="authors">
+      <div class="authors-label">Opere ed autori chiave</div>
+      <div class="author-list">
+        ${t.authors.map(a=>`<span class="author-pill">${a}</span>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+render();
+renderLegend();
+selectTheme(0);
+</script>
+</body>
+</html>
